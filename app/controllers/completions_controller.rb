@@ -6,7 +6,7 @@ class CompletionsController < ApplicationController
     if @completion.save
       redirect_to quest_path(@quest), notice: "Quest completed!"
     else
-      redirect_to quest_path(@quest), notice: "Could not save completion."
+      redirect_to quest_path(@quest), alert: "Could not save completion."
     end
   end
 
