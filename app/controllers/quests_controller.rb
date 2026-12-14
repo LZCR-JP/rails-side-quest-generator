@@ -24,10 +24,10 @@ class QuestsController < ApplicationController
   end
 
   def update
-    if @quest.update
+    if @quest.update(quest_params)
       redirect_to quest_path(@quest)
     else
-      render :edit, status: unprocessable_entity
+      render :edit, status: :unprocessable_entity
     end
   end
 
