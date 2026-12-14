@@ -21,4 +21,9 @@ class QuestTest < ActiveSupport::TestCase
     assert_not valid_quest(duration_minutes: 2.5).valid?
     assert_not valid_quest(duration_minutes: nil).valid?
   end
+
+  test "difficulty must be easy, medium or hard" do
+    assert_not valid_quest(difficulty: "banana").valid?
+    assert valid_quest(difficulty: "hard").valid?
+  end
 end
