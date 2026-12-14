@@ -14,7 +14,7 @@ class QuestsController < ApplicationController
   def create
     @quest = Quest.new(quest_params)
     if @quest.save
-      redirect_to quest_path(@quest)
+      redirect_to quest_path(@quest), notice: "Quest was successfully created."
     else
       render :new, status: :unprocessable_entity
     end
@@ -25,7 +25,7 @@ class QuestsController < ApplicationController
 
   def update
     if @quest.update(quest_params)
-      redirect_to quest_path(@quest)
+      redirect_to quest_path(@quest), notice: "Quest was successfully updated."
     else
       render :edit, status: :unprocessable_entity
     end
@@ -33,7 +33,7 @@ class QuestsController < ApplicationController
 
   def destroy
     @quest.destroy
-    redirect_to quests_path, status: :see_other
+    redirect_to quests_path, notice: "Quest was successfully deleted.", status: :see_other
   end
 
   def generate
