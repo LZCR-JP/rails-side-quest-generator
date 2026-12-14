@@ -38,8 +38,7 @@ class QuestsController < ApplicationController
 
   def generate
     max_time = params[:max_time].to_i
-    matching_quests = Quest.where("duration_minutes <= ?", max_time)
-    @quest = matching_quests.to_a.sample
+    @quest = Quest.where("duration_minutes <= ?", max_time).order("RANDOM()").first
 
     if @quest
       redirect_to quest_path(@quest)

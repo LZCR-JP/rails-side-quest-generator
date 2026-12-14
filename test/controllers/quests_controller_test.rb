@@ -27,4 +27,14 @@ class QuestsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to quests_path
     assert_equal "No quests fit that time. Try a longer time.", flash[:alert]
   end
+
+  test "generate redirects to a quest that fits the time" do
+    long_quest = Quest.create!(title: "Build an API", description: "Big one",
+                              category: "backend", difficulty: "hard", duration_minutes: 120)
+
+    post generate_quests_path, params: { max_time: 30 }
+
+    assert_redirected_to quest_path(@quest)
+    assert_not_equal quest_path(long_quest), response.location
+  end
 end
